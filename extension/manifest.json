@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "便捷边栏",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Edge 浏览器侧边栏插件",
   "icons": {
     "16": "icons/icon-dark16.png",
@@ -60,5 +60,6 @@
         "https://*/*"
       ]
     }
-  ]
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArc0IdezabUp8ilViIOszJxUwfykWU5l46+P7AkbnNshCYkcB6qXuAEOY7fsCmXhiwwWgFKLOVfavoNVNs+C66M+7gCFvv6GhoaDlqRGsZFrqB5uLMdFiXT7/ZqPBXUx9sDCza9PLfEPQav498LsNoCgJfghVRvaIUDbP7tmeUvAOWXHxmZYgP4KiCBAURsjuUzYjbzceCiNwalKllcboGBAGZstZAxe/13NEJtRx96kQ7ZpH08HaOihjYeoEQ1dky/KIcESWUAdmRQQu4O/NTPGa2tOBxbB0AWz28MRadQUmruGh1xh5ZYo5M8j3IKVq63Yo+9NlRPtCWy34H2HP9wIDAQAB"
 }

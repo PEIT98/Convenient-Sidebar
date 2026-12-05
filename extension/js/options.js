@@ -37,6 +37,21 @@ const iconThemeCustomPreviewImg = document.getElementById('icon-theme-custom-pre
 const iconThemeCustomPreview = document.getElementById('icon-theme-custom-preview');
 const backupFileInput = document.getElementById('backup-file');
 const backupStatus = document.getElementById('backup-status');
+const syncStatus = document.getElementById('sync-status');
+
+function showSyncStatus(status) {
+  if (!syncStatus) return;
+  syncStatus.textContent = status?.message || '正在等待同步配置…';
+  syncStatus.style.color = status?.ok === false ? '#b42318' : '#267049';
+}
+
+chrome.storage.local.get('sidebarSyncStatus').then((value) =>
+  showSyncStatus(value.sidebarSyncStatus)).catch(() => showSyncStatus(null));
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes.sidebarSyncStatus) {
+    showSyncStatus(changes.sidebarSyncStatus.newValue);
+  }
+});
 
 if (optionsVersionEl) {
   optionsVersionEl.textContent = `V ${chrome.runtime.getManifest().version}`;
@@ -487,6 +502,12 @@ loadSettings().then(async (settings) => {
     await applyToolbarIconSettings(settings);
   } catch (error) {
     console.error('恢复工具栏扩展图标失败:', error);
+  }
+});
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes[SETTINGS_KEY] &&
+      !document.activeElement?.matches('input[type="text"], input[type="url"]')) {
+    applySettingsToForm({ ...DEFAULT_SETTINGS, ...(changes[SETTINGS_KEY].newValue || {}) });
   }
 });
 initBookmarkSettings();

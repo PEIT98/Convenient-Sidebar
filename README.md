@@ -32,7 +32,14 @@ A Chrome / Edge browser side panel extension that provides quick access shortcut
 ### Toolbar Icon
 - Light / Dark / Custom icon (upload your own image)
 
+### Cross-device Sync
+- With sync enabled on the same Edge account and this unpacked build installed on each device, preferences, shortcut URLs/order, floating mode and width sync automatically
+- Uploaded icons and downloaded favicon image data stay on each device; site icons can be fetched again
+- Sync status appears in Settings → Import/Export; JSON backup remains available if the browser sync quota is exceeded
+
 ## Installation
+
+**Upgrading from a build without a fixed ID:** Export a JSON backup from the old extension's settings page before installing this build, then import it into the new extension. The manifest key changes the unpacked extension ID once, so the old local data cannot migrate automatically. Import on one computer and allow sync to finish before adding the same build on other computers. The Edge Store version has a separate ID and cannot share this sync storage.
 
 ### Chrome
 1. Navigate to `chrome://extensions/`
@@ -78,7 +85,7 @@ convenient-sidebar/
 - **Service Worker** — Background event-driven script
 - **declarativeNetRequest** — Declarative network request modification (User-Agent, security header removal)
 - **chrome.sidePanel** — Side panel API
-- **chrome.storage** — Local persistent storage
+- **chrome.storage** — Local cache and cross-device configuration sync
 - **Content Script (MAIN world)** — UA spoofing and cookie handling injected into iframes
 
 ## Author
